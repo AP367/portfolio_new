@@ -30,7 +30,7 @@ const BlogPage = () => {
     <div style={{ 
       padding: '60px 20px', 
       color: '#e0e0e0', 
-      backgroundColor: '#030810', 
+      backgroundColor: '#000000', 
       minHeight: '100vh',
       fontFamily: "'Sora', sans-serif" 
     }}>

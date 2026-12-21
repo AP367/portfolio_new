@@ -36,26 +36,49 @@ const RevealDiv = ({ children, className = "", delay = 0, style = {} }) => {
 const NAV_LINKS = ["About", "Skills", "Projects", "Academic", "Blog", "Gallery", "Contact"];
 
 const SKILLS = [
-  { name: "Arduino", icon: "⚡", desc: "Microcontroller programming & prototyping", interest: false },
-  { name: "Circuit Design", icon: "🔌", desc: "Schematic capture & PCB layout", interest: false },
-  { name: "MATLAB", icon: "📐", desc: "Simulation & numerical analysis", interest: false },
-  { name: "Power Systems", icon: "⚙️", desc: "Grid analysis & power electronics", interest: false },
-  { name: "Embedded Systems", icon: "💾", desc: "Firmware & real-time systems", interest: false },
+  { name: "Arduino", icon: "", desc: "Microcontroller programming & prototyping", interest: false },
+  { name: "Circuit Design", icon: "", desc: "Schematic capture & PCB layout", interest: false },
+  { name: "MATLAB", icon: "", desc: "Simulation & numerical analysis", interest: false },
+  { name: "Power Systems", icon: "", desc: "Grid analysis & power electronics", interest: false },
+  { name: "Embedded Systems", icon: "", desc: "Firmware & real-time systems", interest: false },
   { name: "C / C++", icon: "{ }", desc: "Systems & low-level programming", interest: false },
-  { name: "Web Development", icon: "🌐", desc: "React, HTML/CSS & modern stacks", interest: false },
-  { name: "Problem Solving", icon: "🧩", desc: "Analytical & creative thinking", interest: false },
-  { name: "Renewable Energy", icon: "☀️", desc: "Solar systems & sustainable tech", interest: true },
-  { name: "Startups & Business", icon: "🚀", desc: "Tech entrepreneurship & product thinking", interest: true },
-  { name: "Travel & Exploration", icon: "🗺️", desc: "Documenting journeys & cultures", interest: true },
-  { name: "Photography", icon: "📷", desc: "Capturing moments & landscapes", interest: true },
+  { name: "Web Development", icon: "", desc: "React, HTML/CSS & modern stacks", interest: false },
+  { name: "Problem Solving", icon: "", desc: "Analytical & creative thinking", interest: false },
+  { name: "Renewable Energy", icon: "", desc: "Solar systems & sustainable tech", interest: true },
+  { name: "Startups & Business", icon: "", desc: "Tech entrepreneurship & product thinking", interest: true },
+  { name: "Travel & Exploration", icon: "", desc: "Documenting journeys & cultures", interest: true },
+  { name: "Photography", icon: "", desc: "Capturing moments & landscapes", interest: true },
 ];
 
 const PROJECTS = [
+    {
+    id: "adaptive-dwt",
+    title: "Adaptive DWT-Based Fault Classification for Double-Circuit Transmission Lines: Validation Under Mutual Coupling Effects",
+    tag: "RESEARCH PAPER · SPES 2026",
+    icon: "",
+    color: "#00d4ff",
+    intro:
+      "Adaptive Discrete Wavelet Transform fault classification framework for double-circuit transmission lines validated under mutual coupling effects.",
+    tech: ["MATLAB/Simulink", "DWT (db4)", "Power Systems", "Fault Classification"],
+    journalUrl: ADAPTIVE_DWT_JOURNAL_URL,
+  },
+  {
+    id: "second-life-ev-batteries-nepal",
+    title: "Estimating the Second-Life Energy Storage Potential of Electric Vehicle Batteries in Nepal: A Category-Based Cohort Modelling and Scenario Analysis",
+    tag: "RESEARCH PAPER · COHORT MODEL",
+    icon: "",
+    color: "#10b981",
+    intro:
+      "Evaluates usable stationary energy storage capacity from retired EV batteries in Nepal using a category-based cohort model across Low, Base, and High scenarios—incorporating import trends, vehicle classifications, battery chemistry, retirement patterns, and sensitivity analysis.",
+    tech: ["Cohort Modelling", "Scenario Analysis", "Li-ion SOH", "Second-Life Storage", "Sensitivity Analysis"],
+    journalUrl: EV_BATTERY_JOURNAL_URL,
+  },
+
   {
     title: "Fault Detector with Automatic Recovery System",
     tag: "Power Systems",
     color: "#00d4ff",
-    icon: "⚡",
+    icon: "",
     intro: "An intelligent fault detection system designed to identify electrical faults in real-time and trigger automatic circuit recovery mechanisms. The system monitors voltage and current parameters continuously, classifies fault types using threshold logic, and activates relay-based isolation and recovery routines — minimizing equipment downtime and preventing cascade failures in distribution networks.",
     tech: ["Arduino", "Current Sensors", "Relay Modules", "C++"],
     pdfLabel: "View Project Report",
@@ -65,7 +88,7 @@ const PROJECTS = [
     title: "GSM-based Remote Monitoring System",
     tag: "IoT / Telecom",
     color: "#00ff9d",
-    icon: "📡",
+    icon: "",
     intro: "A remote monitoring system leveraging GSM communication modules to transmit real-time electrical sensor data via SMS alerts to registered numbers. The system is designed for off-site monitoring of critical parameters including voltage fluctuation, temperature, and load current — enabling operators to respond to anomalies without physical presence at the installation site.",
     tech: ["GSM SIM800L", "Arduino", "Sensors", "AT Commands"],
     pdfLabel: "View Project Report",
@@ -75,7 +98,7 @@ const PROJECTS = [
     title: "Solar-Powered Electronics Project",
     tag: "Renewable Energy",
     color: "#ffd700",
-    icon: "☀️",
+    icon: "",
     intro: "Design and practical implementation of a solar energy harvesting system with Maximum Power Point Tracking (MPPT) charging, lithium-ion battery management, and regulated DC load output. This project explores sustainable off-grid power delivery, focusing on charge optimization, battery health monitoring, and efficient load distribution for small electronics and sensor nodes.",
     tech: ["Solar Panels", "MPPT Controller", "Li-ion BMS", "PWM"],
     pdfLabel: "View Project Report",
@@ -100,7 +123,7 @@ const BLOGS = [
     tag: "Personal Experience",
     color: "#ff4444",
     excerpt: "A deeply personal reflection on the tense days of nationwide protests, postponed exams, political uncertainty, and the emotional impact the GenZ Revolution left on students and ordinary citizens.",
-    emoji: "🔥",
+    emoji: "",
     hasArticle: true,
     image: IMG_FIRE,
   },
@@ -111,7 +134,7 @@ const BLOGS = [
     tag: "History & Politics",
     color: "#ffd700",
     excerpt: "An extensive overview of Nepal’s dynasties, rulers, unification campaign, political transformation, and the eventual transition from monarchy to a federal democratic republic.",
-    emoji: "👑",
+    emoji: "",
     hasArticle: true,
     image: IMG_BLOOD,
   },
@@ -121,7 +144,7 @@ const BLOGS = [
     tag: "Travel Diary",
     color: "#00ff9d",
     excerpt: "The first night at basecamp, I couldn't sleep — not from altitude, but from the sound of absolute silence...",
-    emoji: "🏔️",
+    emoji: "",
   },
   {
     title: "Engineering School: What Nobody Tells You",
@@ -129,7 +152,7 @@ const BLOGS = [
     tag: "Life at IOE",
     color: "#00d4ff",
     excerpt: "Pulchowk Campus looked different in the monsoon. The labs smelled like solder and old textbooks...",
-    emoji: "⚡",
+    emoji: "",
   },
 ];
 
@@ -267,7 +290,7 @@ function Hero() {
         </div>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", animation: "fadeUp 0.8s ease 0.8s both" }}>
           <a href="#" download style={{
-            background: "linear-gradient(135deg, #00d4ff, #00a8cc)", color: "#030810", fontWeight: 700,
+            background: "linear-gradient(135deg, #00d4ff, #00a8cc)", color: "#000000", fontWeight: 700,
             fontFamily: "'Sora', sans-serif", padding: "13px 30px", borderRadius: 8, textDecoration: "none",
             fontSize: 14, letterSpacing: 0.5, transition: "transform 0.2s, box-shadow 0.2s",
             boxShadow: "0 0 24px rgba(0,212,255,0.35)",
@@ -405,59 +428,120 @@ function Skills() {
 // ════════════════════════════════════════════════════════════════
 // PROJECTS
 // ════════════════════════════════════════════════════════════════
+const ADAPTIVE_DWT_JOURNAL_URL = ""; // TODO: paste Adaptive DWT published journal URL
+const EV_BATTERY_JOURNAL_URL = ""; // TODO: paste EV battery paper journal/preprint URL
+
+const JOURNAL_URLS_BY_ID = {
+  "adaptive-dwt": ADAPTIVE_DWT_JOURNAL_URL,
+  "second-life-ev-batteries-nepal": EV_BATTERY_JOURNAL_URL,
+};
+
+function isJournalPaper(project) {
+  if (!project) return false;
+  return (
+    Object.prototype.hasOwnProperty.call(JOURNAL_URLS_BY_ID, project.id) ||
+    Boolean(project.journalUrl) ||
+    /adaptive\s*dwt|second-life energy storage/i.test(project.title || "")
+  );
+}
+
+function getJournalUrl(project) {
+  if (!project) return "";
+  return project.journalUrl || JOURNAL_URLS_BY_ID[project.id] || "";
+}
+
 function Projects() {
   const [openPdf, setOpenPdf] = useState(null);
+
   return (
     <section id="projects" style={{ padding: "100px 2rem", maxWidth: 1100, margin: "0 auto" }}>
       <RevealDiv>
         <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 11, letterSpacing: 4, marginBottom: 12, opacity: 0.75 }}>03. PROJECTS</div>
-        <h2 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 900, fontFamily: "'Sora', sans-serif", marginBottom: 12 }}>What I've <span style={{ color: "#00d4ff" }}>Built</span></h2>
+        <h2 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 900, fontFamily: "'Sora', sans-serif", marginBottom: 12 }}>What I&apos;ve <span style={{ color: "#00d4ff" }}>Built</span></h2>
         <p style={{ color: "rgba(255,255,255,0.42)", fontFamily: "'Sora', sans-serif", marginBottom: 56, fontSize: "0.9rem" }}>Engineering projects from concept to prototype — open the full paper for each one.</p>
       </RevealDiv>
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        {PROJECTS.map((p, i) => (
-          <RevealDiv key={p.title} delay={i * 80}>
-            <div style={{
-              background: "rgba(6,14,30,0.9)", border: "1px solid rgba(255,255,255,0.07)",
-              borderRadius: 18, overflow: "hidden", display: "grid", gridTemplateColumns: "200px 1fr",
-              transition: "all 0.35s ease",
-            }} onMouseEnter={e => { e.currentTarget.style.borderColor = p.color + "40"; e.currentTarget.style.boxShadow = `0 8px 40px ${p.color}12`; }}
-               onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.boxShadow = "none"; }}>
+        {PROJECTS.map((p, i) => {
+          const isJournal = isJournalPaper(p);
+          const journalHref = getJournalUrl(p);
+
+          return (
+            <RevealDiv key={p.id || p.title} delay={i * 80}>
               <div style={{
-                background: `linear-gradient(160deg, ${p.color}22 0%, rgba(6,14,30,0.95) 100%)`,
-                display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-                padding: "32px 16px", gap: 14, position: "relative",
-              }}>
-                <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 40% 40%, ${p.color}18 0%, transparent 65%)` }} />
-                <div style={{ fontSize: 48, position: "relative" }}>{p.icon}</div>
-                <div style={{ background: `${p.color}22`, border: `1px solid ${p.color}44`, borderRadius: 20, padding: "4px 12px", fontSize: 9, fontFamily: "'Share Tech Mono', monospace", color: p.color, letterSpacing: 1, textAlign: "center", position: "relative" }}>{p.tag}</div>
-              </div>
-              <div style={{ padding: "28px 30px" }}>
-                <h3 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.1rem", marginBottom: 12, color: "#fff", lineHeight: 1.3 }}>{p.title}</h3>
-                <p style={{ fontSize: "0.87rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.8, marginBottom: 20, fontFamily: "'Sora', sans-serif" }}>{p.intro}</p>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
-                    {p.tech.map(t => (
-                      <span key={t} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 5, padding: "3px 10px", fontSize: 10, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.4)", letterSpacing: 0.5 }}>{t}</span>
-                    ))}
+                background: "rgba(6,14,30,0.9)", border: "1px solid rgba(255,255,255,0.07)",
+                borderRadius: 18, overflow: "hidden", display: "grid", gridTemplateColumns: "200px 1fr",
+                transition: "all 0.35s ease",
+              }} onMouseEnter={e => { e.currentTarget.style.borderColor = p.color + "40"; e.currentTarget.style.boxShadow = `0 8px 40px ${p.color}12`; }}
+                 onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.boxShadow = "none"; }}>
+                <div style={{
+                  background: `linear-gradient(160deg, ${p.color}22 0%, rgba(6,14,30,0.95) 100%)`,
+                  display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+                  padding: "32px 16px", gap: 14, position: "relative",
+                }}>
+                  <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 40% 40%, ${p.color}18 0%, transparent 65%)` }} />
+                  <div style={{ fontSize: 48, position: "relative" }}>{p.icon}</div>
+                  <div style={{ background: `${p.color}22`, border: `1px solid ${p.color}44`, borderRadius: 20, padding: "4px 12px", fontSize: 9, fontFamily: "'Share Tech Mono', monospace", color: p.color, letterSpacing: 1, textAlign: "center", position: "relative" }}>{p.tag}</div>
+                </div>
+                <div style={{ padding: "28px 30px" }}>
+                  <h3 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: "1.1rem", marginBottom: 12, color: "#fff", lineHeight: 1.3 }}>{p.title}</h3>
+                  <p style={{ fontSize: "0.87rem", color: "rgba(255,255,255,0.5)", lineHeight: 1.8, marginBottom: 20, fontFamily: "'Sora', sans-serif" }}>{p.intro}</p>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                      {p.tech.map(t => (
+                        <span key={t} style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 5, padding: "3px 10px", fontSize: 10, fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.4)", letterSpacing: 0.5 }}>{t}</span>
+                      ))}
+                    </div>
+
+                    {isJournal ? (
+                      journalHref ? (
+                        <a
+                          href={journalHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            background: `${p.color}18`, border: `1px solid ${p.color}44`, color: p.color,
+                            fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 1.5,
+                            padding: "9px 18px", borderRadius: 8, textDecoration: "none", transition: "all 0.2s",
+                            textTransform: "uppercase", whiteSpace: "nowrap",
+                          }}
+                          onMouseEnter={e => { e.currentTarget.style.background = `${p.color}30`; }}
+                          onMouseLeave={e => { e.currentTarget.style.background = `${p.color}18`; }}
+                        >
+                          🔗 Journal Link →
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          style={{
+                            background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)",
+                            color: "rgba(255,255,255,0.45)", fontFamily: "'Share Tech Mono', monospace",
+                            fontSize: 10, letterSpacing: 1.5, padding: "9px 18px", borderRadius: 8,
+                            textTransform: "uppercase", whiteSpace: "nowrap", cursor: "not-allowed",
+                          }}
+                        >
+                          Journal Link Pending
+                        </span>
+                      )
+                    ) : (
+                      <button onClick={() => setOpenPdf(p)} style={{
+                        background: `${p.color}18`, border: `1px solid ${p.color}44`, color: p.color,
+                        fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 1.5,
+                        padding: "9px 18px", borderRadius: 8, cursor: "pointer", transition: "all 0.2s",
+                        textTransform: "uppercase", whiteSpace: "nowrap",
+                      }} onMouseEnter={e => { e.target.style.background = `${p.color}30`; }}
+                         onMouseLeave={e => { e.target.style.background = `${p.color}18`; }}>
+                        📄 {p.pdfLabel}
+                      </button>
+                    )}
                   </div>
-                  <button onClick={() => setOpenPdf(p)} style={{
-                    background: `${p.color}18`, border: `1px solid ${p.color}44`, color: p.color,
-                    fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 1.5,
-                    padding: "9px 18px", borderRadius: 8, cursor: "pointer", transition: "all 0.2s",
-                    textTransform: "uppercase", whiteSpace: "nowrap",
-                  }} onMouseEnter={e => { e.target.style.background = `${p.color}30`; }}
-                     onMouseLeave={e => { e.target.style.background = `${p.color}18`; }}>
-                    📄 {p.pdfLabel}
-                  </button>
                 </div>
               </div>
-            </div>
-          </RevealDiv>
-        ))}
+            </RevealDiv>
+          );
+        })}
       </div>
 
-      {openPdf && (
+      {openPdf && !isJournalPaper(openPdf) && (
         <div onClick={() => setOpenPdf(null)} style={{
           position: "fixed", inset: 0, background: "rgba(0,0,0,0.88)", zIndex: 200,
           display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem",
@@ -474,7 +558,7 @@ function Projects() {
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
               <a href={openPdf.pdfUrl} target="_blank" rel="noreferrer" style={{
-                background: `linear-gradient(135deg, ${openPdf.color}, ${openPdf.color}99)`, color: "#030810",
+                background: `linear-gradient(135deg, ${openPdf.color}, ${openPdf.color}99)`, color: "#000000",
                 fontWeight: 700, fontFamily: "'Sora', sans-serif", padding: "11px 28px",
                 borderRadius: 8, textDecoration: "none", fontSize: 13,
               }}>Open PDF →</a>
@@ -548,7 +632,7 @@ function ArticlePage({ article, onClose }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   const paragraphs = [
-    "There are some days in life that stay with you forever. One such period in my life is called the "GenZ Revolution." It was a time of intense protests, political uncertainty, and emotional chaos that affected everyone, including students like me who were simply trying to continue with normal life.",
+    "There are some days in life that stay with you forever. One such period in my life is called the \"GenZ Revolution.\" It was a time of intense protests, political uncertainty, and emotional chaos that affected everyone, including students like me who were simply trying to continue with normal life.",
     "It all started around the time when my semester exams were going on. I remember it clearly because my Python exam was scheduled just two days after Bhadra 23. I had been preparing seriously, revising topics, and practicing coding problems. Like any other student, my world at that time was limited to notes, books, and exam pressure. But everything suddenly shifted when news of nationwide protests began spreading rapidly through social media, where many young people were actively sharing updates and opinions.",
     "At first, it felt like something happening far away from my personal life. But very quickly, it became impossible to ignore. The situation escalated, and the atmosphere in the country started becoming tense. There were reports of large-scale protests involving students and young people, and political pressure was building at the national level.",
     "For someone like me, who was in the middle of exams, it became extremely difficult to concentrate. One of the most disturbing things reported during the first day of protest was about incidents near New Baneshwor, in front of the parliament area. The police started firing gunshots. News of people being shot dead and injured began spreading like wildfire, and soon the situation became even more violent, uncontrollable, and deeply alarming. For many of us, it was the first moment when we realized this was no longer just a peaceful protest — it had turned into something far more serious.",
@@ -581,7 +665,7 @@ function ArticlePage({ article, onClose }) {
   };
 
   return (
-    <div style={{ background: "#060a16", minHeight: "100vh", paddingBottom: 80 }}>
+    <div style={{ background: "#0a0a0a", minHeight: "100vh", paddingBottom: 80 }}>
       {/* Top bar */}
       <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(6,10,22,0.97)", backdropFilter: "blur(18px)", borderBottom: "1px solid rgba(255,68,68,0.2)", padding: "0 2rem" }}>
         <div style={{ maxWidth: 860, margin: "0 auto", height: 58, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -597,7 +681,7 @@ function ArticlePage({ article, onClose }) {
       {/* Hero banner */}
       <div style={{ position: "relative", height: 340, overflow: "hidden" }}>
         <img src={articleData.image} alt="GenZ Revolution" style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.35)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, #060a16 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, #0a0a0a 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 2rem", textAlign: "center" }}>
           <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#ff4444", fontSize: 11, letterSpacing: 4, marginBottom: 16, opacity: 0.9 }}>MEMORABLE DIARY · 2025</div>
           <h1 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1.15, color: "#fff", maxWidth: 700 }}>
@@ -619,7 +703,7 @@ function ArticlePage({ article, onClose }) {
           ← BACK TO PORTFOLIO
         </button>
       </div>
-    </div>
+   
   );
 }
 
@@ -739,68 +823,7 @@ function Blog({ onOpenArticle }) {
 }
 
 // ════════════════════════════════════════════════════════════════
-// GALLERY
-// ════════════════════════════════════════════════════════════════
-// GALLERY
-// ════════════════════════════════════════════════════════════════
-function Gallery() {
-  const [lightbox, setLightbox] = useState(null);
-  return (
-    <section id="gallery" style={{ padding: "100px 2rem", background: "rgba(0,212,255,0.02)", borderTop: "1px solid rgba(0,212,255,0.07)", borderBottom: "1px solid rgba(0,212,255,0.07)" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <RevealDiv>
-          <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 11, letterSpacing: 4, marginBottom: 12, opacity: 0.75 }}>06. GALLERY</div>
-          <h2 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 900, fontFamily: "'Sora', sans-serif", marginBottom: 12 }}>
-            Through My <span style={{ color: "#00d4ff" }}>Lens</span>
-          </h2>
-          <p style={{ color: "rgba(255,255,255,0.42)", fontFamily: "'Sora', sans-serif", marginBottom: 56, fontSize: "0.9rem" }}>Moments captured along the way — click to expand.</p>
-        </RevealDiv>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
-          {GALLERY.map((g, i) => (
-            <RevealDiv key={i} delay={i * 60}>
-              <div onClick={() => setLightbox(g)} style={{
-                cursor: "pointer", borderRadius: 14, overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.07)", transition: "all 0.3s",
-                background: "rgba(6,14,30,0.8)",
-              }} onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(0,212,255,0.4)"; e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,212,255,0.1)"; }}
-                 onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "none"; }}>
-                <div style={{ height: 210, overflow: "hidden", position: "relative" }}>
-                  <img src={g.src} alt={g.caption} style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.45s ease", display: "block" }}
-                    onMouseEnter={e => e.target.style.transform = "scale(1.07)"}
-                    onMouseLeave={e => e.target.style.transform = "scale(1)"} />
-                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(6,14,30,0.55) 0%, transparent 55%)" }} />
-                  <div style={{ position: "absolute", top: 12, right: 12, background: "rgba(0,212,255,0.15)", border: "1px solid rgba(0,212,255,0.3)", borderRadius: 6, padding: "4px 8px", fontSize: 10, fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff" }}>expand</div>
-                </div>
-                <div style={{ padding: "14px 18px 18px" }}>
-                  <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.84rem", color: "rgba(255,255,255,0.6)", lineHeight: 1.6, margin: 0, fontStyle: "italic" }}>{g.caption}</p>
-                </div>
-              </div>
-            </RevealDiv>
-          ))}
-        </div>
-        <RevealDiv delay={260}>
-          <div style={{ textAlign: "center", marginTop: 40, padding: "24px", background: "rgba(0,212,255,0.03)", border: "1px dashed rgba(0,212,255,0.17)", borderRadius: 12 }}>
-            <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.27)", fontSize: 10, letterSpacing: 2 }}>REPLACE PLACEHOLDER IMAGES WITH YOUR OWN PHOTOS — MORE COMING SOON</div>
-          </div>
-        </RevealDiv>
-      </div>
 
-      {lightbox && (
-        <div onClick={() => setLightbox(null)} style={{
-          position: "fixed", inset: 0, background: "rgba(0,0,0,0.94)", zIndex: 200,
-          display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem",
-          backdropFilter: "blur(14px)",
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{ maxWidth: 800, width: "100%", textAlign: "center" }}>
-            <img src={lightbox.src} alt={lightbox.caption} style={{ width: "100%", maxHeight: "66vh", objectFit: "cover", borderRadius: 14, border: "1px solid rgba(0,212,255,0.2)" }} />
-            <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.62)", marginTop: 20, fontStyle: "italic" }}>{lightbox.caption}</p>
-            <button onClick={() => setLightbox(null)} style={{ marginTop: 18, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.55)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 2, padding: "8px 20px", borderRadius: 8, cursor: "pointer" }}>CLOSE ✕</button>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
 
 // ════════════════════════════════════════════════════════════════
 // CONTACT
@@ -840,7 +863,7 @@ function Contact() {
         </RevealDiv>
         <RevealDiv delay={200}>
           <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.22)", fontSize: 10, letterSpacing: 2 }}>
-            BASED IN KATHMANDU, NEPAL 🇳🇵
+            BASED IN KATHMANDU, NEPAL
           </div>
         </RevealDiv>
       </div>
@@ -876,7 +899,8 @@ function Footer() {
 // ════════════════════════════════════════════════════════════════
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
-  const [articleOpen, setArticleOpen] = useState(false);\n  const [selectedArticle, setSelectedArticle] = useState("genz-revolution");
+  const [articleOpen, setArticleOpen] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState("genz-revolution");
   useEffect(() => {
     const handleScroll = () => {
       const sects = NAV_LINKS.map(l => ({ id: l.toLowerCase(), el: document.getElementById(l.toLowerCase()) }));
@@ -896,13 +920,13 @@ export default function App() {
       <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #060a16; color: #ffffff; }
+        body { background: #0a0a0a; color: #ffffff; }
         html { scroll-behavior: smooth; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
         ::selection { background: rgba(0,212,255,0.3); }
         ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #060a16; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
         ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.28); border-radius: 3px; }
         @media (max-width: 780px) {
           .nav-desktop { display: none !important; }
@@ -918,7 +942,7 @@ export default function App() {
       {articleOpen ? (
         <ArticlePage article={selectedArticle} onClose={() => { setArticleOpen(false); setTimeout(() => { document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" }); }, 100); }} />
       ) : (
-      <div style={{ background: "#060a16", minHeight: "100vh" }}>
+      <div style={{ background: "#0a0a0a", minHeight: "100vh" }}>
         <Navbar active={activeSection} />
         <Hero />
         <About />

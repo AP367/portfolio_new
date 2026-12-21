@@ -15,6 +15,9 @@ const IMG_KARN_JUMLA1  = "/Photos/Jumla.jpg";
 const IMG_KARN_RARA3   = "/Photos/Rara-3.jpg";
 const IMG_KARN_JUMLA2  = "/Photos/Jumla-1.jpg";
 const IMG_KARN_THARU   = "/Photos/Tharu.jpg";
+const IMG_bich  = "/Photos/Bich.png";
+const IMG_8   = "/Photos/8.png";
+const IMG_9  = "/Photos/9.png";
 
 
 const useScrollReveal = () => {
@@ -45,23 +48,23 @@ const RevealDiv = ({ children, className = "", delay = 0, style = {} }) => {
   );
 };
 
-const NAV_LINKS = ["About", "Skills", "Projects", "Academic", "Blog", "Gallery", "Contact"];
+const NAV_LINKS = ["About", "Skills", "Projects", "Academic", "Blog", "Contact"];
 
 const SKILLS = [
-  { name: "Arduino", icon: "⚡", desc: "Microcontroller programming & prototyping", interest: false },
-  { name: "Circuit Design", icon: "🔌", desc: "Schematic capture & PCB layout", interest: false },
-  { name: "MATLAB", icon: "📐", desc: "Simulation & numerical analysis", interest: false },
-  { name: "Embedded Systems", icon: "💾", desc: "Firmware & real-time systems", interest: false },
+  { name: "Arduino", icon: "", desc: "Microcontroller programming & prototyping", interest: false },
+  { name: "Circuit Design", icon: "", desc: "Schematic capture & PCB layout", interest: false },
+  { name: "MATLAB", icon: "", desc: "Simulation & numerical analysis", interest: false },
+  { name: "Embedded Systems", icon: "", desc: "Firmware & real-time systems", interest: false },
   { name: "C / C++", icon: "{ }", desc: "Systems & low-level programming", interest: false },
-  { name: "Web Development", icon: "🌐", desc: "React, HTML/CSS & modern stacks", interest: false },
-  { name: "Problem Solving", icon: "🧩", desc: "Analytical & creative thinking", interest: false },
-  { name: "Renewable Energy", icon: "☀️", desc: "Solar systems & sustainable tech", interest: true },
-  { name: "Power Systems", icon: "⚙️", desc: "Grid analysis & power electronics", interest: true },
-  { name: "Startups & Business", icon: "🚀", desc: "Tech entrepreneurship & product thinking", interest: true },
-  { name: "Leadership", icon: "👔", desc: "Team management & strategic planning", interest: true },
-  { name: "Trekking", icon: "🏔️", desc: "Exploring the Himalayas & nature trails", interest: true },
-  { name: "Travel & Exploration", icon: "🗺️", desc: "Documenting journeys & cultures", interest: true },
-  { name: "Cricket", icon: "🏏", desc: "Playing Cricket", interest: true },
+  { name: "Web Development", icon: "", desc: "React, HTML/CSS & modern stacks", interest: false },
+  { name: "Problem Solving", icon: "", desc: "Analytical & creative thinking", interest: false },
+  { name: "Renewable Energy", icon: "", desc: "Solar systems & sustainable tech", interest: true },
+  { name: "Power Systems", icon: "", desc: "Grid analysis & power electronics", interest: true },
+  { name: "Startups & Business", icon: "", desc: "Tech entrepreneurship & product thinking", interest: true },
+  { name: "Leadership", icon: "", desc: "Team management & strategic planning", interest: true },
+  { name: "Trekking", icon: "", desc: "Exploring the Himalayas & nature trails", interest: true },
+  { name: "Travel & Exploration", icon: "", desc: "Documenting journeys & cultures", interest: true },
+  { name: "Cricket", icon: "", desc: "Playing Cricket", interest: true },
   
 
 ];
@@ -77,7 +80,7 @@ function ProjectsDuplicate() {
       tech: ["Matlab", "Simulink", "db4 wavelet", "DWT Method"],
       badge: "RESEARCH PAPER",
       themeColor: "#00d4ff",
-      icon: "⚡",
+      icon: "",
       pdfLabel: "View Project Report",
      
       details: {
@@ -116,7 +119,7 @@ function ProjectsDuplicate() {
       tech: ["Relay Module", "Current Transformer", "Circuit Design"],
       badge: "HACKATHON WINNER · DELTA 5.0",
       themeColor: "#10b981",
-      icon: "🛠️",
+      icon: "",
       img: "/Photos/Project.jpg", // Tucked inside: Only rendered inside the detailed article view!
       pdfLabel: "Hackathon Entry",
       pdfUrl: "#",
@@ -160,7 +163,7 @@ function ProjectsDuplicate() {
       tech: ["GSM SIM800L", "Arduino", "Sensors", "AT Commands"],
       badge: "IOT / TELECOM",
       themeColor: "#00ff9d",
-      icon: "📡",
+      icon: "",
       pdfLabel: "In the Final Phase",
       pdfUrl: "#",
       details: {
@@ -199,7 +202,7 @@ function ProjectsDuplicate() {
       tech: ["Solar Panels", "MPPT Controller", "Li-ion BMS", "PWM"],
       badge: "RENEWABLE ENERGY",
       themeColor: "#ffd700",
-      icon: "☀️",
+      icon: "",
       pdfLabel: "In the Final Phase",
       pdfUrl: "#",
       details: {
@@ -241,7 +244,7 @@ function ProjectsDuplicate() {
   if (activeProject) {
     const p = activeProject;
     return (
-      <div style={{ background: "#060a16", minHeight: "100vh", paddingBottom: 80, color: "#fff", position: "relative", zIndex: 100 }}>
+      <div style={{ background: "#0a0a0a", minHeight: "100vh", paddingBottom: 80, color: "#fff", position: "relative", zIndex: 100 }}>
         {/* Navigation Sticky Top Control Bar */}
         <div style={{ position: "sticky", top: 0, zIndex: 110, background: "rgba(6,10,22,0.97)", backdropFilter: "blur(18px)", borderBottom: `1px solid ${p.themeColor}33`, padding: "0 2rem" }}>
           <div style={{ maxWidth: 1100, margin: "0 auto", height: 58, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -366,7 +369,7 @@ function ProjectsDuplicate() {
   // CORE MATRIX MAIN PAGE GRID DESIGN (CLEAN ARCHITECTURE BLOCK)
   // ════════════════════════════════════════════════════════════════
   return (
-    <section id="projects" ref={ref} style={{ padding: "100px 2rem", background: "#060a16", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+    <section id="projects" ref={ref} style={{ padding: "100px 2rem", background: "#0a0a0a", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
        
         {/* Section Tag Indicator */}
@@ -554,14 +557,14 @@ function Navbar({ active }) {
   return (
     <nav style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
-      background: scrolled ? "rgba(6, 10, 22, 0.95)" : "transparent",
+      background: scrolled ? "rgba(0, 0, 0, 0.92)" : "transparent",
       backdropFilter: scrolled ? "blur(15px)" : "none",
       borderBottom: scrolled ? "1px solid rgba(0, 212, 255, 0.1)" : "none",
       transition: "all 0.4s ease", padding: "0 3rem",
     }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 70 }}>
         
-        {/* Adhish Paudel Branding & Domain Link */}
+        {/* Branding & Domain Link */}
         <a 
           href="https://adhishpaudel.com.np" 
           style={{ 
@@ -572,7 +575,7 @@ function Navbar({ active }) {
             textDecoration: "none"
           }}
         >
-          Adhish <span style={{ color: "white" }}>Paudel</span>
+          Portfolio
         </a>
 
         {/* Desktop Menu */}
@@ -590,15 +593,15 @@ function Navbar({ active }) {
         
         {/* Mobile Toggle */}
         <button onClick={() => setMenuOpen(!menuOpen)} className="nav-mobile-btn" style={{
-          background: "none", border: "none", color: "#00d4ff", fontSize: "24px", cursor: "pointer", display: "none"
+          background: "none", border: "none", color: "#00d4ff", fontSize: "12px", fontFamily: "'Share Tech Mono', monospace", cursor: "pointer", display: "none", textTransform: "uppercase", letterSpacing: "1px"
         }}>
-          {menuOpen ? "✕" : "☰"}
+          {menuOpen ? "CLOSE" : "MENU"}
         </button>
       </div>
 
       {/* Mobile Menu Overlay */}
       {menuOpen && (
-        <div style={{ background: "#060a16", padding: "20px", borderBottom: "1px solid rgba(0, 212, 255, 0.1)" }}>
+        <div style={{ background: "#0a0a0a", padding: "20px", borderBottom: "1px solid rgba(0, 212, 255, 0.1)" }}>
           {NAV_LINKS.map(link => (
             <button key={link} className="nav-mobile-link" onClick={() => scrollTo(link)} style={{
               display: "block", width: "100%", textAlign: "left", background: "none",
@@ -710,7 +713,7 @@ function About() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <section id="about" style={{ padding: "100px 0", background: "#060a16" }}>
+    <section id="about" style={{ padding: "100px 0", background: "#0a0a0a" }}>
       <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 18, letterSpacing: 4, marginBottom: 12, opacity: 0.75 }}>01.About Me  </div>
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px" }}>
         <h2 style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 900, fontFamily: "'Sora', sans-serif", marginBottom: 32, color: "white" }}>
@@ -869,7 +872,7 @@ function Projects() {
       tech: ["Matlab", "Simulink", "db4 wavelet", "DWT Method"],
       badge: "RESEARCH PAPER",
       themeColor: "#00d4ff",
-      icon: "⚡",
+      icon: "",
       pdfLabel: "View Project Report",
       pdfUrl: "/Documents/Research_Paper Final.pdf",
       details: {
@@ -902,13 +905,51 @@ function Projects() {
       }
     },
     {
+      id: "second-life-ev-batteries-nepal",
+      title: "Estimating the Second-Life Energy Storage Potential of Electric Vehicle Batteries in Nepal: A Category-Based Cohort Modelling and Scenario Analysis",
+      desc: "A category-based cohort modelling and scenario analysis estimating usable stationary energy storage capacity from retired electric vehicle batteries in Nepal across Low, Base, and High scenarios.",
+      tech: ["Cohort Modelling", "Scenario Analysis", "Li-ion SOH", "Second-Life Storage", "Sensitivity Analysis"],
+      badge: "RESEARCH PAPER",
+      themeColor: "#10b981",
+      icon: "",
+      journalUrl: "", // TODO: paste published journal/preprint URL when available
+      details: {
+        location: "Department of Electrical Engineering, IOE",
+        duration: "Research Study",
+        team: ["Adhish Paudel"],
+        award: "Research Paper",
+        overview: "The rapid adoption of electric vehicles (EVs) in Nepal presents an emerging opportunity as well as a future challenge concerning the management of retired EV batteries. Although batteries eventually reach the end of their useful automotive life, they may retain sufficient residual capacity to be repurposed for stationary energy storage applications. This research develops a category-based cohort modelling framework that considers historical EV import trends, vehicle classifications, representative battery capacities, battery chemistry, and estimated battery retirement patterns to evaluate usable second-life energy storage potential under Low, Base, and High scenarios.",
+        workflow: [
+          "Data & Cohort Ingestion: Historical EV import records, vehicle classifications, and representative battery pack parameters are grouped into vehicle and chemistry cohorts.",
+          "Retirement & SOH Modelling: Cohort-level retirement distributions and State of Health (SOH) retention curves estimate annual retired battery counts and remaining usable energy.",
+          "Scenario Simulation: Low, Base, and High scenarios project stationary storage capacity across varying adoption, degradation, and reuse-eligibility assumptions.",
+          "Sensitivity & Synthesis: Parameter sensitivity analysis identifies dominant drivers of second-life energy availability for renewable storage, backup power, and demand management."
+        ],
+        components: [
+          { name: "Cohort Modelling Engine", function: "Tracks retired EV battery flows across vehicle categories, import vintages, and chemistry profiles" },
+          { name: "Scenario & SOH Evaluator", function: "Computes usable stationary kWh/MWh capacity under Low, Base, and High assumptions" },
+          { name: "Sensitivity Analyzer", function: "Quantifies how changes in retirement age, pack size, and SOH thresholds shift projected storage potential" }
+        ],
+        formula: "E_{2nd,t} = \\sum_{c} N_{ret,c,t} \\cdot C_{nom,c} \\cdot \\overline{SOH}_{c,t} \\cdot \\eta_{reuse} (Aggregates usable second-life energy across vehicle cohorts c in year t).",
+        decisions: [
+          "Category-Based Cohorts Over Flat Averages: Grouping EVs by vehicle class and chemistry preserves differences in duty cycles, pack sizes, and retirement timing.",
+          "Scenario Bounds & Sensitivity: Low, Base, and High cases capture uncertainty in future EV turnover and repurposing eligibility without over-relying on a single point forecast."
+        ],
+        limitations: "Sensitive to gaps in long-term field SOH telemetry, pack-level refurbishment yields, and regulatory standards for second-life deployment in Nepal.",
+        upgrades: [
+          "Integrating empirical pack-testing and BMS telemetry to calibrate SOH and Remaining Useful Life (RUL) curves.",
+          "Adding techno-economic dispatch optimization for household, microgrid, and utility peak-shaving applications."
+        ]
+      }
+    },
+    {
       id: "l2g-fault-detection",
       title: "L2G Fault Detection System",
       desc: "Agricultural Power Grid Protection System engineered for single-phase distribution loops to instantly isolate line-to-ground surges.",
       tech: ["Relay Module", "Current Transformer", "Circuit Design"],
       badge: "Best Emerging Team  · DELTA 5.0",
       themeColor: "#10b981",
-      icon: "🛠️",
+      icon: "",
       img: "/Photos/Project.jpg",
       pdfLabel: "Hackathon Entry",
       pdfUrl: "#",
@@ -954,7 +995,7 @@ function Projects() {
       tech: ["GSM SIM800L", "Arduino", "Sensors", "AT Commands"],
       badge: "IOT / TELECOM",
       themeColor: "#00ff9d",
-      icon: "📡",
+      icon: "",
       pdfLabel: "In the Final Phase",
       pdfUrl: "#",
       details: {
@@ -993,7 +1034,7 @@ function Projects() {
       tech: ["Solar Panels", "MPPT Controller", "Li-ion BMS", "PWM"],
       badge: "RENEWABLE ENERGY",
       themeColor: "#ffd700",
-      icon: "☀️",
+      icon: "",
       pdfLabel: "In the Final Phase",
       pdfUrl: "#",
       details: {
@@ -1032,24 +1073,27 @@ function Projects() {
   if (activeProject) {
     const p = activeProject;
     return (
-      <div style={{ background: "#060a16", minHeight: "100vh", paddingBottom: 80, color: "#fff", position: "relative", zIndex: 100 }}>
+      <div style={{ background: "#0a0a0a", minHeight: "100vh", paddingBottom: 80, color: "#fff", position: "relative", zIndex: 100 }}>
         <div style={{ position: "sticky", top: 0, zIndex: 110, background: "rgba(6,10,22,0.97)", backdropFilter: "blur(18px)", borderBottom: `1px solid ${p.themeColor}33`, padding: "0 2rem" }}>
           
           <div style={{ maxWidth: 1100, margin: "0 auto", height: 58, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontFamily: "'Share Tech Mono', monospace", color: p.themeColor, fontSize: 11, letterSpacing: 3 }}>{p.badge}</span>
             <button 
               onClick={() => { setActiveProject(null); setTimeout(() => { document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }); }, 50); }} 
-              style={{ background: "none", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.6)", fontFamily: "'Share Tech Mono', monospace", fontSize: 11, letterSpacing: 1.5, padding: "7px 16px", borderRadius: 6, cursor: "pointer" }}
+              style={{ background: "none", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.6)", fontFamily: "'Share Tech Mono', monospace", fontSize: 11, letterSpacing: 1.5, padding: "7px 16px", borderRadius: 6, cursor: "pointer", transition: "all 0.2s" }}
             >
               ← CLOSE SPECIFICATION
             </button>
           </div>
         </div>
 
+        {/* Hero Meta Description Block Split */}
         <div style={{ maxWidth: 1100, margin: "40px auto 0", padding: "0 2rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 40 }}>
-          <div style={{ borderRadius: 16, overflow: "hidden", border: `1px solid ${p.themeColor}33`, boxShadow: `0 20px 50px rgba(0,0,0,0.4)`, display: p.img ? "block" : "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.01)", minHeight: 260 }}>
+          
+          {/* Hardware Photo Presentation Wrapper (Conditional check to avoid rendering blank frames) */}
+          <div style={{ borderRadius: 16, overflow: "hidden", border: `1px solid ${p.themeColor}33`, boxShadow: `0 20px 50px rgba(0,0,0,0.4)`, display: p.img ? "block" : "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,0.01)", minHeight: 260, position: "relative" }}>
             {p.img ? (
-              <img src={p.img} alt={p.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <img src={p.img} alt={p.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             ) : (
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
                 <span style={{ fontSize: "4.5rem", opacity: 0.25 }}>{p.icon}</span>
@@ -1058,6 +1102,7 @@ function Projects() {
             )}
           </div>
 
+          {/* Primary Meta Specs Header */}
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", textAlign: "left" }}>
             <div style={{ fontFamily: "'Share Tech Mono', monospace", color: p.themeColor, fontSize: 12, letterSpacing: 3, marginBottom: 8, textAlign: "left" }}>{p.badge}</div>
             <h1 style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.8rem", lineHeight: "1.35", letterSpacing: "-0.01em", textAlign: "justify", fontWeight: 900, margin: "0 0 14px 0", color: "#fff" }}>{p.title}</h1>
@@ -1076,7 +1121,11 @@ function Projects() {
                 <tr>
                   <td style={{ padding: "10px 0", color: "rgba(255,255,255,0.4)" }}>CLASSIFICATION</td>
                   <td style={{ textAlign: "right", color: p.themeColor, fontWeight: "bold" }}>
-                    {p.pdfUrl !== "#" ? <a href={p.pdfUrl} target="_blank" rel="noreferrer" style={{ color: p.themeColor, textDecoration: "none" }}>{p.pdfLabel} ↗</a> : p.pdfLabel}
+                    {p.pdfUrl !== "#" ? (
+                      <a href={p.pdfUrl} target="_blank" rel="noreferrer" style={{ color: p.themeColor, textDecoration: "none", borderBottom: `1px dashed ${p.themeColor}` }}>
+                          {p.pdfLabel} ↗
+                        </a>
+                      ) : p.pdfLabel}
                   </td>
                 </tr>
               </tbody>
@@ -1084,59 +1133,65 @@ function Projects() {
           </div>
         </div>
 
-        <div style={{ maxWidth: 860, margin: "60px auto 0", padding: "0 2rem", fontFamily: "'Sora', sans-serif", fontSize: "1.02rem", lineHeight: 1.85, color: "rgba(255,255,255,0.75)" }}>
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>1. Overview Narrative</h3>
-          <p style={{ textAlign: "justify", marginBottom: 40 }}>{p.details.overview}</p>
+        {/* Technical Specification Envelope Content */}
+        {p.details && (
+          <div style={{ maxWidth: 860, margin: "60px auto 0", padding: "0 2rem", fontFamily: "'Sora', sans-serif", fontSize: "1.02rem", lineHeight: 1.85, color: "rgba(255,255,255,0.75)" }}>
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>1. Overview Narrative</h3>
+            <p style={{ textAlign: "justify", marginBottom: 40 }}>{p.details.overview}</p>
 
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>2. Operational Sub-System Steps</h3>
-          <ul style={{ paddingLeft: 20, marginBottom: 40 }}>
-            {p.details.workflow.map((step, i) => <li key={i} style={{ marginBottom: 12 }}>{step}</li>)}
-          </ul>
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>2. Operational Sub-System Steps</h3>
+            <ul style={{ paddingLeft: 20, marginBottom: 40 }}>
+              {p.details.workflow.map((step, i) => <li key={i} style={{ marginBottom: 12 }}>{step}</li>)}
+            </ul>
 
-          <div style={{ background: "rgba(255,255,255,0.01)", border: `1px solid ${p.themeColor}26`, padding: "24px 30px", borderRadius: 12, marginBottom: 40 }}>
-            <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 10, color: p.themeColor, letterSpacing: 2, marginBottom: 12 }}>MATHEMATICAL RELATIONS</div>
-            <p style={{ margin: 0, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)" }}>{p.details.formula}</p>
-          </div>
+            {/* Microchip Parameter Calculus Frame */}
+            <div style={{ background: "rgba(255,255,255,0.01)", border: `1px solid ${p.themeColor}26`, padding: "24px 30px", borderRadius: 12, marginBottom: 40, boxShadow: `inset 0 0 20px ${p.themeColor}05` }}>
+              <div style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 10, color: p.themeColor, letterSpacing: 2, marginBottom: 12 }}>MATHEMATICAL CONTEXT RELATION</div>
+              <p style={{ margin: 0, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)", fontStyle: "italic", lineHeight: 1.6 }}>{p.details.formula}</p>
+            </div>
 
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>3. Core Bill of Materials (BOM)</h3>
-          <div style={{ overflowX: "auto", marginBottom: 40 }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
-              <thead>
-                <tr style={{ borderBottom: `2px solid ${p.themeColor}40`, color: "rgba(255,255,255,0.5)" }}>
-                  <th style={{ padding: 12 }}>HARDWARE MODULE</th>
-                  <th style={{ padding: 12 }}>SYSTEM ARCHITECTURE FUNCTION</th>
-                </tr>
-              </thead>
-              <tbody>
-                {p.details.components.map((comp, i) => (
-                  <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                    <td style={{ padding: 12, fontWeight: 700, color: "#fff", fontFamily: "'Share Tech Mono', monospace" }}>{comp.name}</td>
-                    <td style={{ padding: 12, color: "rgba(255,255,255,0.7)" }}>{comp.function}</td>
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>3. Core Bill of Materials (BOM)</h3>
+            <div style={{ overflowX: "auto", marginBottom: 40 }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "0.9rem" }}>
+                <thead>
+                  <tr style={{ borderBottom: `2px solid ${p.themeColor}40`, color: "rgba(255,255,255,0.5)" }}>
+                    <th style={{ padding: "12px 8px" }}>HARDWARE MODULE</th>
+                    <th style={{ padding: "12px 8px" }}>SYSTEM ARCHITECTURE FUNCTION</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {p.details.components.map((comp, i) => (
+                    <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+                      <td style={{ padding: "14px 8px", fontWeight: 700, color: "#fff", fontFamily: "'Share Tech Mono', monospace" }}>{comp.name}</td>
+                      <td style={{ padding: "14px 8px", color: "rgba(255,255,255,0.7)", lineHeight: 1.5 }}>{comp.function}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>4. Critical Engineering Choices</h3>
+            <div style={{ display: "grid", gap: 16, marginBottom: 40 }}>
+              {p.details.decisions.map((dec, i) => (
+                <div key={i} style={{ borderLeft: `3px solid ${p.themeColor}`, paddingLeft: 18, color: "rgba(255,255,255,0.75)", textAlign: "justify" }}>{dec}</div>
+              ))}
+            </div>
+
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>5. Structural Parameters and Constraints</h3>
+            <p style={{ textAlign: "justify", marginBottom: 40 }}>{p.details.limitations}</p>
+
+            <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff", borderBottom: `1px solid ${p.themeColor}1a`, paddingBottom: 6 }}>6. Optimization Roadmap</h3>
+            <ul style={{ paddingLeft: 20, margin: 0 }}>
+              {p.details.upgrades.map((upg, i) => <li key={i} style={{ marginBottom: 8 }}>{upg}</li>)}
+            </ul>
           </div>
-
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>4. Critical Engineering Choices</h3>
-          <div style={{ display: "grid", gap: 16, marginBottom: 40 }}>
-            {p.details.decisions.map((dec, i) => <div key={i} style={{ borderLeft: `3px solid ${p.themeColor}`, paddingLeft: 18 }}>{dec}</div>)}
-          </div>
-
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>5. Structural Limitations</h3>
-          <p style={{ textAlign: "justify", marginBottom: 40 }}>{p.details.limitations}</p>
-
-          <h3 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: 16, color: "#fff" }}>6. Optimization Roadmap</h3>
-          <ul style={{ paddingLeft: 20 }}>
-            {p.details.upgrades.map((upg, i) => <li key={i} style={{ marginBottom: 8 }}>{upg}</li>)}
-          </ul>
-        </div>
+        )}
       </div>
     );
   }
 
   return (
-    <section id="projects" ref={ref} style={{ padding: "100px 2rem", background: "#060a16", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
+    <section id="projects" ref={ref} style={{ padding: "100px 2rem", background: "#0a0a0a", borderBottom: "1px solid rgba(255,255,255,0.03)" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 15, marginBottom: 10 }}>
           
@@ -1163,14 +1218,20 @@ function Projects() {
                   <span style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 10, background: `${p.themeColor}1a`, color: p.themeColor, padding: "4px 10px", borderRadius: 4, fontWeight: "bold" }}>{p.badge}</span>
                   <span style={{ fontSize: "1.3rem" }}>{p.icon}</span>
                 </div>
-                <h3 style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.25rem", lineHeight: 1.4, fontWeight: 700, color: "#fff", margin: "0 0 14px 0" }}>{p.title}</h3>
-                <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.9rem", color: "rgba(255,255,255,0.45)", lineHeight: 1.6, margin: "0 0 28px 0" }}>{p.desc}</p>
+                <h3 style={{ fontFamily: "'Sora', sans-serif", fontSize: "1.25rem", lineHeight: 1.4, fontWeight: 700, color: "#fff", margin: "0 0 14px 0" }}>
+                  {p.title}
+                </h3>
+                <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.9rem", color: "rgba(255,255,255,0.45)", lineHeight: 1.6, margin: "0 0 28px 0", textAlign: "justify" }}>
+                  {p.desc}
+                </p>
               </div>
 
               <div style={{ marginTop: "auto" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 20 }}>
                   {p.tech.map((t, i) => (
-                    <span key={i} style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 10, color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.03)", padding: "3px 8px", borderRadius: 4 }}>{t}</span>
+                    <span key={i} style={{ fontFamily: "'Share Tech Mono', monospace", fontSize: 10, color: "rgba(255,255,255,0.6)", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.05)", padding: "3px 8px", borderRadius: 4 }}>
+                      {t}
+                    </span>
                   ))}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.04)" }}>
@@ -1329,7 +1390,41 @@ const DIARY_POSTS = {
       
     ],
     insertAfter: [2, 6, 11, 12, 13] // Perfectly timed after Tharu, Surkhet highway, horse riding arrival, Rara exploration, and Jumla entry paragraphs
-  }
+  },
+  phoksundo: {
+    title: "Beyond the Mountains",
+    subtitle: "My Journey to Shey Phoksundo, Dolpa",
+    badge: "TRAVEL DIARY · DOLPA TREK",
+    themeColor: "#00e5c3",
+    bannerImg: "/Photos/Bich.png", // replace with the exact filename from step 1
+    summary: "A Dashain trek to Shey Phoksundo Lake—32 hours on the road, remote trails along the Suligad River, unexpected challenges, and snowfall warnings.",
+    
+    paragraphs: [
+      "The Decision That Started It All: It was just after the day of Tika during Dashain when my cousin, his friends, and I decided to plan something different from our usual holidays. Instead of spending the remaining festive days at home, we decided to embark on a trek to one of Nepal's most beautiful destinations: Shey Phoksundo Lake, Dolpa.",
+      "The idea quickly turned into a plan. We headed to the bus park and booked our tickets to Dolpa, with our departure scheduled approximately three days later, most probably on Sunday.",
+      "With the trip approaching, preparations began. A day before departure, I bought myself a new down jacket and a pair of trekking pants. We packed our bags, checked our essentials, and got ready for what would become one of the most memorable journeys of our lives.",
+      "32 Hours on the Road: Our journey began at around 11 AM. What followed was an exhausting but unforgettable 32-hour bus ride through Nepal's winding highways, particularly the Mid-Hill Highway. It was one of those journeys where the road itself becomes an adventure. Long hours, changing landscapes, winding roads, and the constant movement of the bus made it a physically demanding experience.",
+      "After approximately 32 hours, we finally reached Dunai, the district headquarters of Dolpa, at around 5 PM. We checked into our hotel, freshened up, and ordered some food. While having our meal, we had the opportunity to meet two elderly couples who shared their experiences and guided us about the trek. They explained the route, the challenges ahead, and the things we needed to be careful about. One particular concern was the possibility of rainfall or even snowfall within the next three to four days. Although it was something to keep in mind, we were excited and ready to begin.",
+      "The Trek Begins (From Suligad to Chepka): The following morning, we started our trek at around 6 AM. We hired a jeep to reach Suligad and began walking from the Suligad checkpoint. The actual trekking experience had finally begun.",
+      "Our first destination was Chepka, a remote settlement where mobile network coverage was practically nonexistent. It was a completely different experience from the connected world we were accustomed to. Throughout the trail, one of the most beautiful sights was the ever-flowing Suligad River. Following the river through the landscape, knowing that its waters flow directly from Phoksundo Lake, made the journey even more fascinating.",
+      "However, the trek soon presented its first major challenge. Two members of our nine-person group became sick. One of them became so unwell that continuing the trek was no longer possible. Eventually, she and her brother decided to return. It was difficult to see two members leave, but the remaining seven of us decided to continue.",
+      "The Steep Climb and an Unexpected Night: With seven members remaining, we continued towards our next destination. The trail became increasingly challenging, particularly during one steep uphill section that took approximately three hours of continuous walking. It was one of the steepest stretches of the entire trek and tested our physical endurance. After pushing through the challenging trail, we finally reached our destination around dusk.",
+      "We freshened up, had our meal, and settled in for the night. However, the night turned out to be far more eventful than anyone could have imagined. In what remains one of the scariest moments of my life, I suddenly fainted. I suspect that my blood pressure may have dropped. I fell down a wooden staircase, hitting my head against the ground twice. I remained unconscious for approximately two to three minutes before regaining consciousness on my own. It was an unexpected and frightening incident in the middle of an already challenging trek.",
+      "Chasing the Views Before the Snowfall: The following day, there were warnings of heavy snowfall in the region. With the weather becoming a concern, we decided to make the most of our time and visit two viewpoints overlooking Phoksundo. The mountain scenery and the views of the surrounding landscape made the effort worthwhile. After visiting the viewpoints, we descended and returned to Jharana Hotel, where we spent the night. The possibility of snowfall had added another layer of uncertainty to our journey, but we had managed to experience some of the beautiful views we had come all this way to see.",
+      "The Return Journey: The following day, we continued our return journey towards Dunai, stopping at Kagbeni, where we stayed at Raju Hotel. Afterwards, we headed back to Dunai. However, the weather had other plans for us. It was raining when we reached Dunai, and many trekkers were returning around the same time. Because of the large number of people travelling back, we couldn't secure seats on the bus. We had no choice but to wait another day.",
+      "We returned to the same hotel where we had stayed upon our arrival in Dunai. Although the unexpected delay could have been frustrating, we decided to enjoy the extra time. We laughed, talked, shared stories, and reminisced about everything that had happened during the trek. Sometimes, the unplanned moments become just as memorable as the actual destination.",
+      "The Unexpected News (Eight Prisoners Escape): Just when we thought the journey couldn't get any more unusual, something unexpected happened. We heard the shocking news that eight inmates had escaped from Dolpa jail. During our return bus journey towards Kathmandu, security personnel checked our bus at multiple checkpoints. The inspections continued throughout the journey until we crossed Rukum West. Interestingly, after crossing Rukum West, there were no more checks. Looking back, it was one of those strange and rather funny incidents that made the return journey even more memorable.",
+      "More Than Just a Trek: Looking back, the journey to Shey Phoksundo was much more than simply visiting a beautiful destination. It was about the 32-hour bus ride, the remote trails, the continuously flowing Suligad River, the steep climbs, the unexpected illness of our teammates, and even the frightening moment when I fainted. It was about adapting to difficult circumstances, enjoying unexpected extra days, and sharing laughter with friends in a remote corner of Nepal.",
+      "Not everything went according to plan. Some people had to turn back, the weather created uncertainties, and the return journey brought its own surprises. But perhaps that is what makes travelling memorable. Sometimes, the best travel stories aren't just about the places we visit, but everything that happens along the way. And my journey to Shey Phoksundo, Dolpa, will always remain one of those stories."
+    ],
+    images: [
+       { src: IMG_bich,  caption: "" },
+      { src: IMG_8, caption: "" },
+      { src: IMG_9,  caption: "" },
+    
+    ],
+   insertAfter: [2, 6, 11, 12, 13] 
+  },
 };
 
 
@@ -1343,7 +1438,7 @@ function ArticlePage({ articleKey = "genz", onClose }) {
   const { title, subtitle, badge, themeColor, bannerImg, paragraphs, images, insertAfter } = currentPost;
 
   return (
-    <div style={{ background: "#060a16", minHeight: "100vh", paddingBottom: 80 }}>
+    <div style={{ background: "#0a0a0a", minHeight: "100vh", paddingBottom: 80 }}>
       {/* Article Navigation Bar */}
       <div style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(6,10,22,0.97)", backdropFilter: "blur(18px)", borderBottom: `1px solid ${themeColor}33`, padding: "0 2rem" }}>
         <div style={{ maxWidth: 860, margin: "0 auto", height: 58, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -1359,7 +1454,7 @@ function ArticlePage({ articleKey = "genz", onClose }) {
       {/* Hero Banner Banner */}
       <div style={{ position: "relative", height: 340, overflow: "hidden" }}>
         <img src={bannerImg} alt={title} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "brightness(0.35)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, #060a16 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, transparent 40%, #0a0a0a 100%)" }} />
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 3rem", textAlign: "center" }}>
           <div style={{ fontFamily: "'Share Tech Mono', monospace", color: themeColor, fontSize: 11, letterSpacing: 4, marginBottom: 16, opacity: 0.9 }}>{badge}</div>
           <h1 style={{ fontFamily: "'Sora', sans-serif", fontWeight: 900, fontSize: "clamp(1.8rem, 5vw, 3rem)", lineHeight: 1.15, color: "#fff", maxWidth: 700 }}>
@@ -1396,7 +1491,7 @@ function ArticlePage({ articleKey = "genz", onClose }) {
                     borderRadius: 14, 
                     overflow: "hidden", 
                     border: `1px solid ${themeColor}40`, 
-                    boxShadow: `0 8px 40px ${themeColor}14`,
+                    boxShadow: `0 8px 40px ${themeColor}0f`,
                     cursor: "zoom-in",
                     transition: "transform 0.25s ease-in-out"
                   }}
@@ -1407,7 +1502,7 @@ function ArticlePage({ articleKey = "genz", onClose }) {
                   <img src={images[imgIdx].src} alt={images[imgIdx].caption || "Blog snapshot"} style={{ width: "100%", display: "block", objectFit: "cover", maxHeight: 460 }} />
                   {images[imgIdx].caption && (
                     <div style={{ background: `${themeColor}0f`, padding: "14px 20px", fontFamily: "'Sora', sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.5)", fontStyle: "italic", lineHeight: 1.55 }}>
-                      {images[imgIdx].caption} <span style={{ float: "right", fontStyle: "normal", opacity: 0.6, fontSize: "0.75rem" }}>🔍 CLICK TO EXPAND</span>
+                      {images[imgIdx].caption} <span style={{ float: "right", fontStyle: "normal", opacity: 0.6, fontSize: "0.75rem" }}> CLICK TO EXPAND</span>
                     </div>
                   )}
                 </div>
@@ -1493,8 +1588,12 @@ function Blog({ onOpenArticle }) {
   return (
     <section id="blog" style={{ padding: "100px 0" }}>
       <div style={{ textAlign: "center", marginBottom: "60px" }}>
-        <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 18, letterSpacing: 4, marginBottom: 12, opacity: 0.75 }}>05. Notebook & Diaries</div>
-        <h2 style={{ fontSize: "2.5rem", fontWeight: 900, color: "white" }}>Latest <span style={{ color: "#00d4ff" }}>Writings</span></h2>
+        <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 18, letterSpacing: 4, marginBottom: 8 }}>
+          05. Notebook & Diaries
+        </div>
+        <h2 style={{ fontSize: "2.5rem", fontWeight: 900, color: "white" }}>
+          Latest <span style={{ color: "#00d4ff" }}>Writings</span>
+        </h2>
       </div>
 
       <div style={{ 
@@ -1571,122 +1670,7 @@ function Blog({ onOpenArticle }) {
   );
 }
 // ════════════════════════════════════════════════════════════════
-// GALLERY
-// ════════════════════════════════════════════════════════════════
-function Gallery() {
-  const [ref, visible] = useScrollReveal();
-  const [showAll, setShowAll] = useState(false);
-  // NEW: State for the expanded image
-  const [selectedImg, setSelectedImg] = useState(null);
 
-  const visiblePhotos = showAll ? GALLERY_ITEMS : GALLERY_ITEMS.slice(0, 6);
-
-  return (
-    <section id="gallery" style={{ padding: "100px 0" }}>
-      <div ref={ref} style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(32px)",
-        transition: "all 0.8s ease"
-      }}>
-        <div style={{ textAlign: "center", marginBottom: "60px" }}>
-          <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 18, letterSpacing: 4, marginBottom: 8 }}>
-            06.MOMENTS
-          </div>
-          <h2 style={{ fontSize: "2.5rem", fontWeight: 900, fontFamily: "'Sora', sans-serif", color: "white" }}>
-            Visual <span style={{ color: "#00d4ff" }}>Diaries</span>
-          </h2>
-        </div>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
-          gap: "20px"
-        }}>
-          {visiblePhotos.map((item, index) => (
-            <div 
-              key={index} 
-              onClick={() => setSelectedImg(item)} // Click to expand
-              style={{
-                position: "relative",
-                borderRadius: "12px",
-                overflow: "hidden",
-                aspectRatio: "1/1",
-                border: "1px solid rgba(0, 212, 255, 0.15)",
-                backgroundColor: "#0a0f1e",
-                cursor: "pointer"
-              }}
-            >
-              <img 
-                src={item.url} 
-                alt={item.caption}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-              <div style={{
-                position: "absolute",
-                bottom: 0, left: 0, right: 0,
-                background: "linear-gradient(transparent, rgba(0,0,0,0.85))",
-                padding: "20px 15px",
-                color: "white", fontSize: "0.85rem", textAlign: "center"
-              }}>
-                {item.caption}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ textAlign: "center", marginTop: "50px" }}>
-          <button 
-            onClick={() => setShowAll(!showAll)}
-            style={{
-              padding: "12px 35px", background: "transparent", border: "1px solid #00d4ff",
-              color: "#00d4ff", fontFamily: "'Share Tech Mono', monospace", cursor: "pointer"
-            }}
-          >
-            {showAll ? "Show Less" : "Click For More"}
-          </button>
-        </div>
-      </div>
-
-      {/* LIGHTBOX MODAL - Shows when an image is clicked */}
-      {selectedImg && (
-        <div 
-          onClick={() => setSelectedImg(null)} // Click background to close
-          style={{
-            position: "fixed",
-            top: 0, left: 0, width: "100vw", height: "100vh",
-            backgroundColor: "rgba(0, 0, 0, 0.9)",
-            display: "flex", flexDirection: "column",
-            justifyContent: "center", alignItems: "center",
-            zIndex: 9999, padding: "20px", cursor: "zoom-out"
-          }}
-        >
-          <img 
-            src={selectedImg.url} 
-            alt="Expanded"
-            style={{
-              maxWidth: "90%", maxHeight: "80%",
-              borderRadius: "8px", border: "2px solid #00d4ff",
-              boxShadow: "0 0 30px rgba(0, 212, 255, 0.3)"
-            }}
-          />
-          <p style={{
-            color: "white", marginTop: "20px", fontSize: "1.2rem",
-            fontFamily: "'Sora', sans-serif", textAlign: "center"
-          }}>
-            {selectedImg.caption}
-          </p>
-          <span style={{
-            position: "absolute", top: "30px", right: "40px",
-            color: "#00d4ff", fontSize: "30px", cursor: "pointer",
-            fontFamily: "'Share Tech Mono', monospace"
-          }}>
-            [ESC]
-          </span>
-        </div>
-      )}
-    </section>
-  );
-}
 // ════════════════════════════════════════════════════════════════
 // CONTACT
 // ════════════════════════════════════════════════════════════════
@@ -1925,7 +1909,8 @@ function Footer() {
 // ════════════════════════════════════════════════════════════════
 export default function App() {
   const [activeSection, setActiveSection] = useState("");
-  const [articleKey, setArticleKey] = useState(null);
+  const [articleOpen, setArticleOpen] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState("genz");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1946,60 +1931,44 @@ export default function App() {
       <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
       <style>{`
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #060a16; color: #ffffff; }
+        body { background: #0a0a0a; color: #ffffff; }
         html { scroll-behavior: smooth; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
         ::selection { background: rgba(0,212,255,0.3); }
         ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #060a16; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
         ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.28); border-radius: 3px; }
         @media (max-width: 780px) {
           .nav-desktop { display: none !important; }
           .nav-mobile-btn { display: flex !important; }
-          .nav-mobile-link { font-size: 14px; }
         }
-        section { scroll-margin-top: 100px; }
-        .hero-grid { grid-template-columns: 1fr 1fr; }
-        .hero-image { display: flex; justify-content: flex-end; }
-        @media (max-width: 768px) {
-          .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-          .hero-image { display: flex; justify-content: center; order: -1; }
-          .hero-image img { max-width: 100%; height: auto; }
-        }
-        .about-grid { grid-template-columns: 1fr; }
-        .about-grid > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 30px; }
-        @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 30px; } }
         @media (max-width: 640px) {
           section { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
           div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
           div[style*="grid-template-columns: 200px 1fr"] { grid-template-columns: 1fr !important; }
           div[style*="grid-template-columns: 130px 1fr"] { grid-template-columns: 1fr !important; }
-          .about-grid > div:last-child { display: flex; justify-content: center; }
         }
       `}</style>
-      
-      {articleKey ? (
-        <ArticlePage 
-          articleKey={articleKey} 
-          onClose={() => { 
-            setArticleKey(null); 
-            setTimeout(() => { document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" }); }, 100); 
-          }} 
+      {articleOpen ? (
+        <ArticlePage
+          articleKey={selectedArticle}
+          onClose={() => {
+            setArticleOpen(false);
+            setTimeout(() => {
+              document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" });
+            }, 100);
+          }}
         />
       ) : (
-        <div style={{ background: "#060a16", minHeight: "100vh", paddingTop: "70px" }}>
+        <div style={{ background: "#0a0a0a", minHeight: "100vh" }}>
           <Navbar active={activeSection} />
           <Hero />
-          <About articleOpen={!!articleKey} setArticleOpen={(val) => setArticleKey(val ? "genz" : null)} />
+          <About />
           <Skills />
-          
-          {/* The state is safely managed inside Projects now! */}
           <Projects />
-          
           <Academic />
-          <Blog onOpenArticle={(key) => setArticleKey(key)} />
-          <Gallery />
+          <Blog onOpenArticle={(key) => { setSelectedArticle(key); setArticleOpen(true); }} />
           <Contact />
           <Footer />
         </div>

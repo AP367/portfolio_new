@@ -31,18 +31,18 @@ const RevealDiv = ({ children, className = "", delay = 0, style = {} }) => {
 const NAV_LINKS = ["About", "Skills", "Projects", "Academic", "Blog", "Gallery", "Contact"];
 
 const SKILLS = [
-  { name: "Arduino", icon: "⚡", desc: "Microcontroller programming & prototyping", interest: false },
-  { name: "Circuit Design", icon: "🔌", desc: "Schematic capture & PCB layout", interest: false },
-  { name: "MATLAB", icon: "📐", desc: "Simulation & numerical analysis", interest: false },
-  { name: "Power Systems", icon: "⚙️", desc: "Grid analysis & power electronics", interest: false },
-  { name: "Embedded Systems", icon: "💾", desc: "Firmware & real-time systems", interest: false },
+  { name: "Arduino", icon: "", desc: "Microcontroller programming & prototyping", interest: false },
+  { name: "Circuit Design", icon: "", desc: "Schematic capture & PCB layout", interest: false },
+  { name: "MATLAB", icon: "", desc: "Simulation & numerical analysis", interest: false },
+  { name: "Power Systems", icon: "", desc: "Grid analysis & power electronics", interest: false },
+  { name: "Embedded Systems", icon: "", desc: "Firmware & real-time systems", interest: false },
   { name: "C / C++", icon: "{ }", desc: "Systems & low-level programming", interest: false },
-  { name: "Web Development", icon: "🌐", desc: "React, HTML/CSS & modern stacks", interest: false },
-  { name: "Problem Solving", icon: "🧩", desc: "Analytical & creative thinking", interest: false },
-  { name: "Renewable Energy", icon: "☀️", desc: "Solar systems & sustainable tech", interest: true },
-  { name: "Startups & Business", icon: "🚀", desc: "Tech entrepreneurship & product thinking", interest: true },
-  { name: "Travel & Exploration", icon: "🗺️", desc: "Documenting journeys & cultures", interest: true },
-  { name: "Photography", icon: "📷", desc: "Capturing moments & landscapes", interest: true },
+  { name: "Web Development", icon: "", desc: "React, HTML/CSS & modern stacks", interest: false },
+  { name: "Problem Solving", icon: "", desc: "Analytical & creative thinking", interest: false },
+  { name: "Renewable Energy", icon: "", desc: "Solar systems & sustainable tech", interest: true },
+  { name: "Startups & Business", icon: "", desc: "Tech entrepreneurship & product thinking", interest: true },
+  { name: "Travel & Exploration", icon: "", desc: "Documenting journeys & cultures", interest: true },
+  { name: "Photography", icon: "", desc: "Capturing moments & landscapes", interest: true },
 ];
 
 const PROJECTS = [
@@ -50,7 +50,7 @@ const PROJECTS = [
     title: "Fault Detector with Automatic Recovery System",
     tag: "Power Systems",
     color: "#00d4ff",
-    icon: "⚡",
+    icon: "",
     intro: "An intelligent fault detection system designed to identify electrical faults in real-time and trigger automatic circuit recovery mechanisms. The system monitors voltage and current parameters continuously, classifies fault types using threshold logic, and activates relay-based isolation and recovery routines — minimizing equipment downtime and preventing cascade failures in distribution networks.",
     tech: ["Arduino", "Current Sensors", "Relay Modules", "C++"],
     pdfLabel: "View Project Report",
@@ -60,7 +60,7 @@ const PROJECTS = [
     title: "GSM-based Remote Monitoring System",
     tag: "IoT / Telecom",
     color: "#00ff9d",
-    icon: "📡",
+    icon: "",
     intro: "A remote monitoring system leveraging GSM communication modules to transmit real-time electrical sensor data via SMS alerts to registered numbers. The system is designed for off-site monitoring of critical parameters including voltage fluctuation, temperature, and load current — enabling operators to respond to anomalies without physical presence at the installation site.",
     tech: ["GSM SIM800L", "Arduino", "Sensors", "AT Commands"],
     pdfLabel: "View Project Report",
@@ -70,7 +70,7 @@ const PROJECTS = [
     title: "Solar-Powered Electronics Project",
     tag: "Renewable Energy",
     color: "#ffd700",
-    icon: "☀️",
+    icon: "",
     intro: "Design and practical implementation of a solar energy harvesting system with Maximum Power Point Tracking (MPPT) charging, lithium-ion battery management, and regulated DC load output. This project explores sustainable off-grid power delivery, focusing on charge optimization, battery health monitoring, and efficient load distribution for small electronics and sensor nodes.",
     tech: ["Solar Panels", "MPPT Controller", "Li-ion BMS", "PWM"],
     pdfLabel: "View Project Report",
@@ -94,7 +94,7 @@ const BLOGS = [
     tag: "Travel Diary",
     color: "#00ff9d",
     excerpt: "The first night at basecamp, I couldn't sleep — not from altitude, but from the sound of absolute silence. This is the story of three days that changed how I think about engineering, time, and myself...",
-    emoji: "🏔️",
+    emoji: "",
   },
   {
     title: "Engineering School: What Nobody Tells You",
@@ -102,7 +102,7 @@ const BLOGS = [
     tag: "Life at IOE",
     color: "#00d4ff",
     excerpt: "Pulchowk Campus looked different in the monsoon. The labs smelled like solder and old textbooks, and the seniors had this look — part exhaustion, part pride. Here's what my first semester really taught me...",
-    emoji: "⚡",
+    emoji: "",
   },
   {
     title: "A Weekend I Won't Forget — Pokhara Solo",
@@ -110,7 +110,7 @@ const BLOGS = [
     tag: "Memorable Diary",
     color: "#a855f7",
     excerpt: "I booked the bus ticket at 11 PM on a Friday. No plan, one bag, and a notebook. What happened over those 48 hours in Pokhara became one of those stories you only tell people you trust...",
-    emoji: "🌊",
+    emoji: "",
   },
 ];
 
@@ -248,7 +248,7 @@ function Hero() {
         </div>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", animation: "fadeUp 0.8s ease 0.8s both" }}>
           <a href="#" download style={{
-            background: "linear-gradient(135deg, #00d4ff, #00a8cc)", color: "#030810", fontWeight: 700,
+            background: "linear-gradient(135deg, #00d4ff, #00a8cc)", color: "#000000", fontWeight: 700,
             fontFamily: "'Sora', sans-serif", padding: "13px 30px", borderRadius: 8, textDecoration: "none",
             fontSize: 14, letterSpacing: 0.5, transition: "transform 0.2s, box-shadow 0.2s",
             boxShadow: "0 0 24px rgba(0,212,255,0.35)",
@@ -429,7 +429,7 @@ function Projects() {
                     textTransform: "uppercase", whiteSpace: "nowrap",
                   }} onMouseEnter={e => { e.target.style.background = `${p.color}30`; }}
                      onMouseLeave={e => { e.target.style.background = `${p.color}18`; }}>
-                    📄 {p.pdfLabel}
+                    {p.pdfLabel}
                   </button>
                 </div>
               </div>
@@ -455,7 +455,7 @@ function Projects() {
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
               <a href={openPdf.pdfUrl} target="_blank" rel="noreferrer" style={{
-                background: `linear-gradient(135deg, ${openPdf.color}, ${openPdf.color}99)`, color: "#030810",
+                background: `linear-gradient(135deg, ${openPdf.color}, ${openPdf.color}99)`, color: "#000000",
                 fontWeight: 700, fontFamily: "'Sora', sans-serif", padding: "11px 28px",
                 borderRadius: 8, textDecoration: "none", fontSize: 13,
               }}>Open PDF →</a>
@@ -617,7 +617,7 @@ function Gallery() {
           <div onClick={e => e.stopPropagation()} style={{ maxWidth: 800, width: "100%", textAlign: "center" }}>
             <img src={lightbox.src} alt={lightbox.caption} style={{ width: "100%", maxHeight: "66vh", objectFit: "cover", borderRadius: 14, border: "1px solid rgba(0,212,255,0.2)" }} />
             <p style={{ fontFamily: "'Sora', sans-serif", fontSize: "0.95rem", color: "rgba(255,255,255,0.62)", marginTop: 20, fontStyle: "italic" }}>{lightbox.caption}</p>
-            <button onClick={() => setLightbox(null)} style={{ marginTop: 18, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.55)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 2, padding: "8px 20px", borderRadius: 8, cursor: "pointer" }}>CLOSE ✕</button>
+            <button onClick={() => setLightbox(null)} style={{ marginTop: 18, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.14)", color: "rgba(255,255,255,0.55)", fontFamily: "'Share Tech Mono', monospace", fontSize: 10, letterSpacing: 2, padding: "8px 20px", borderRadius: 8, cursor: "pointer" }}>CLOSE</button>
           </div>
         </div>
       )}
@@ -630,10 +630,10 @@ function Gallery() {
 // ════════════════════════════════════════════════════════════════
 function Contact() {
   const socials = [
-    { label: "Instagram", icon: "📸", href: "https://instagram.com/", color: "#e1306c", bg: "rgba(225,48,108,0.1)", border: "rgba(225,48,108,0.28)" },
-    { label: "Facebook", icon: "f", href: "https://facebook.com/", color: "#1877f2", bg: "rgba(24,119,242,0.1)", border: "rgba(24,119,242,0.28)" },
-    { label: "LinkedIn", icon: "in", href: "https://linkedin.com/in/", color: "#0a66c2", bg: "rgba(10,102,194,0.1)", border: "rgba(10,102,194,0.28)" },
-    { label: "Email", icon: "✉", href: "mailto:adhishpaudel@example.com", color: "#00d4ff", bg: "rgba(0,212,255,0.09)", border: "rgba(0,212,255,0.28)" },
+    { label: "Instagram", icon: "", href: "https://instagram.com/", color: "#e1306c", bg: "rgba(225,48,108,0.1)", border: "rgba(225,48,108,0.28)" },
+    { label: "Facebook", icon: "", href: "https://facebook.com/", color: "#1877f2", bg: "rgba(24,119,242,0.1)", border: "rgba(24,119,242,0.28)" },
+    { label: "LinkedIn", icon: "", href: "https://linkedin.com/in/", color: "#0a66c2", bg: "rgba(10,102,194,0.1)", border: "rgba(10,102,194,0.28)" },
+    { label: "Email", icon: "", href: "mailto:adhishpaudel@example.com", color: "#00d4ff", bg: "rgba(0,212,255,0.09)", border: "rgba(0,212,255,0.28)" },
   ];
 
   return (
@@ -655,7 +655,7 @@ function Contact() {
                 gap: 6, textDecoration: "none", transition: "all 0.28s", color: s.color,
               }} onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-6px)"; e.currentTarget.style.boxShadow = `0 10px 28px ${s.color}28`; e.currentTarget.style.borderColor = s.color; }}
                  onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = "none"; e.currentTarget.style.borderColor = s.border; }}>
-                <span style={{ fontSize: s.icon.length === 1 && s.icon !== "✉" && s.icon !== "📸" ? 20 : 22, fontFamily: s.icon === "f" || s.icon === "in" ? "'Share Tech Mono', monospace" : "inherit", fontWeight: 800, lineHeight: 1 }}>{s.icon}</span>
+                <span style={{ fontSize: s.icon.length === 1 ? 20 : 22, fontFamily: s.icon === "f" || s.icon === "in" ? "'Share Tech Mono', monospace" : "inherit", fontWeight: 800, lineHeight: 1 }}>{s.icon}</span>
                 <span style={{ fontSize: 9, fontFamily: "'Share Tech Mono', monospace", letterSpacing: 0.5, opacity: 0.72 }}>{s.label}</span>
               </a>
             ))}
@@ -663,7 +663,7 @@ function Contact() {
         </RevealDiv>
         <RevealDiv delay={200}>
           <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "rgba(255,255,255,0.22)", fontSize: 10, letterSpacing: 2 }}>
-            BASED IN KATHMANDU, NEPAL 🇳🇵
+            BASED IN KATHMANDU, NEPAL
           </div>
         </RevealDiv>
       </div>
@@ -706,49 +706,4 @@ export default function App() {
         const s = sects[i];
         if (!s.el) continue;
         const { top } = s.el.getBoundingClientRect();
-        if (top <= 140) { setActiveSection(s.id); break; }
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  return (
-    <>
-      <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-      <style>{`
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #060a16; color: #ffffff; }
-        html { scroll-behavior: smooth; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-        ::selection { background: rgba(0,212,255,0.3); }
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: #060a16; }
-        ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.28); border-radius: 3px; }
-        @media (max-width: 780px) {
-          .nav-desktop { display: none !important; }
-          .nav-mobile-btn { display: flex !important; }
-        }
-        @media (max-width: 640px) {
-          section { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-          div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
-          div[style*="grid-template-columns: 200px 1fr"] { grid-template-columns: 1fr !important; }
-          div[style*="grid-template-columns: 130px 1fr"] { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
-      <div style={{ background: "#060a16", minHeight: "100vh" }}>
-        <Navbar active={activeSection} />
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Academic />
-        <Blog />
-        <Gallery />
-        <Contact />
-        <Footer />
-      </div>
-    </>
-  );
-}
+        if
