@@ -649,9 +649,7 @@ function Hero() {
       </div>
       <div style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "50px", alignItems: "center", maxWidth: 1200, width: "100%" }} className="hero-grid">
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: "'Share Tech Mono', monospace", color: "#00d4ff", fontSize: 13, letterSpacing: 4, marginBottom: 20, opacity: 0.75, animation: "fadeUp 0.8s ease 0.2s both" }}>
-            Engineering Electricity, Exploring Infinity
-          </div>
+          
           <h1 style={{ fontSize: "clamp(2.8rem, 7vw, 5.2rem)", fontWeight: 900, lineHeight: 1.08, marginBottom: 18, fontFamily: "'Sora', sans-serif", animation: "fadeUp 0.8s ease 0.4s both", color: "white" }}>
             Hi, I'm{" "}
             <span style={{ background: "linear-gradient(135deg, #00d4ff 0%, #00ff9d 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Adhish Paudel</span>
