@@ -542,7 +542,7 @@ function Navbar({ active }) {
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", fn);
+    window.addEventListener("scroll", fn, { passive: true });
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
@@ -555,24 +555,45 @@ function Navbar({ active }) {
   };
 
   return (
-    <nav style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000,
-      background: scrolled ? "rgba(0, 0, 0, 0.92)" : "transparent",
-      backdropFilter: scrolled ? "blur(15px)" : "none",
-      borderBottom: scrolled ? "1px solid rgba(0, 212, 255, 0.1)" : "none",
-      transition: "all 0.4s ease", padding: "0 3rem",
-    }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", height: 70 }}>
-        
+    <nav
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+        background: scrolled ? "rgba(0, 0, 0, 0.94)" : "rgba(0, 0, 0, 0.72)",
+        backdropFilter: "blur(15px)",
+        WebkitBackdropFilter: "blur(15px)",
+        borderBottom: scrolled
+          ? "1px solid rgba(0, 229, 195, 0.16)"
+          : "1px solid rgba(0, 229, 195, 0.06)",
+        transition: "all 0.35s ease",
+        padding: "0 clamp(1rem, 4vw, 3rem)",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1200,
+          margin: "0 auto",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          height: 70,
+          gap: 12,
+        }}
+      >
         {/* Branding & Domain Link */}
-        <a 
-          href="https://adhishpaudel.com.np" 
-          style={{ 
-            fontFamily: "'Sora', sans-serif", 
-            fontWeight: 800, 
-            fontSize: "1.3rem", 
-            color: "#00d4ff", 
-            textDecoration: "none"
+        <a
+          href="https://adhishpaudel.com.np"
+          style={{
+            fontFamily: "'Sora', sans-serif",
+            fontWeight: 800,
+            fontSize: "1.3rem",
+            color: "#00e5c3",
+            textDecoration: "none",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
           }}
         >
           Portfolio
@@ -580,34 +601,86 @@ function Navbar({ active }) {
 
         {/* Desktop Menu */}
         <div className="nav-desktop" style={{ display: "flex", gap: "25px" }}>
-          {NAV_LINKS.map(link => (
-            <button key={link} onClick={() => scrollTo(link)} style={{
-              background: "none", border: "none",
-              color: active === link.toLowerCase() ? "#00d4ff" : "rgba(255,255,255,0.6)",
-              fontFamily: "'Share Tech Mono', monospace", fontSize: "11px",
-              cursor: "pointer", transition: "0.2s", textTransform: "uppercase",
-              letterSpacing: "1px"
-            }}>{link}</button>
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link}
+              type="button"
+              onClick={() => scrollTo(link)}
+              style={{
+                background: "none",
+                border: "none",
+                color: active === link.toLowerCase() ? "#00e5c3" : "rgba(255,255,255,0.65)",
+                fontFamily: "'Share Tech Mono', monospace",
+                fontSize: "11px",
+                cursor: "pointer",
+                transition: "0.2s",
+                textTransform: "uppercase",
+                letterSpacing: "1px",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {link}
+            </button>
           ))}
         </div>
-        
+
         {/* Mobile Toggle */}
-        <button onClick={() => setMenuOpen(!menuOpen)} className="nav-mobile-btn" style={{
-          background: "none", border: "none", color: "#00d4ff", fontSize: "12px", fontFamily: "'Share Tech Mono', monospace", cursor: "pointer", display: "none", textTransform: "uppercase", letterSpacing: "1px"
-        }}>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation menu"
+          className="nav-mobile-btn"
+          style={{
+            background: "none",
+            border: "1px solid rgba(0, 229, 195, 0.35)",
+            borderRadius: 6,
+            padding: "6px 10px",
+            color: "#00e5c3",
+            fontSize: "12px",
+            fontFamily: "'Share Tech Mono', monospace",
+            cursor: "pointer",
+            display: "none",
+            textTransform: "uppercase",
+            letterSpacing: "1px",
+            flexShrink: 0,
+          }}
+        >
           {menuOpen ? "CLOSE" : "MENU"}
         </button>
       </div>
 
       {/* Mobile Menu Overlay */}
       {menuOpen && (
-        <div style={{ background: "#0a0a0a", padding: "20px", borderBottom: "1px solid rgba(0, 212, 255, 0.1)" }}>
-          {NAV_LINKS.map(link => (
-            <button key={link} className="nav-mobile-link" onClick={() => scrollTo(link)} style={{
-              display: "block", width: "100%", textAlign: "left", background: "none",
-              border: "none", color: "white", padding: "15px 0",
-              fontFamily: "'Share Tech Mono', monospace", textTransform: "uppercase"
-            }}>{link}</button>
+        <div
+          style={{
+            background: "#0a0a0a",
+            padding: "12px clamp(1rem, 4vw, 3rem) 20px",
+            borderBottom: "1px solid rgba(0, 229, 195, 0.16)",
+          }}
+        >
+          {NAV_LINKS.map((link) => (
+            <button
+              key={link}
+              type="button"
+              className="nav-mobile-link"
+              onClick={() => scrollTo(link)}
+              style={{
+                display: "block",
+                width: "100%",
+                textAlign: "left",
+                background: "none",
+                border: "none",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.06)",
+                color: active === link.toLowerCase() ? "#00e5c3" : "white",
+                padding: "14px 0",
+                fontFamily: "'Share Tech Mono', monospace",
+                textTransform: "uppercase",
+                cursor: "pointer",
+              }}
+            >
+              {link}
+            </button>
           ))}
         </div>
       )}
@@ -617,19 +690,30 @@ function Navbar({ active }) {
 // ════════════════════════════════════════════════════════════════
 // HERO
 // ════════════════════════════════════════════════════════════════
+const HERO_WORDS = ["Electrical Engineer.", "Tech Enthusiast.", "Explorer."];
+
 function Hero() {
   const [typed, setTyped] = useState("");
-  const words = ["Electrical Engineer.","Tech Enthusiast.", "Explorer."];
+
   useEffect(() => {
     let wi = 0, ci = 0, deleting = false, timeout;
     const tick = () => {
-      const word = words[wi % words.length];
+      const word = HERO_WORDS[wi % HERO_WORDS.length];
       if (!deleting) {
-        setTyped(word.slice(0, ci + 1)); ci++;
-        if (ci === word.length) { deleting = true; timeout = setTimeout(tick, 1800); return; }
+        ci += 1;
+        setTyped(word.slice(0, ci));
+        if (ci === word.length) {
+          deleting = true;
+          timeout = setTimeout(tick, 1800);
+          return;
+        }
       } else {
-        setTyped(word.slice(0, ci - 1)); ci--;
-        if (ci === 0) { deleting = false; wi++; }
+        ci -= 1;
+        setTyped(word.slice(0, ci));
+        if (ci === 0) {
+          deleting = false;
+          wi += 1;
+        }
       }
       timeout = setTimeout(tick, deleting ? 55 : 90);
     };
@@ -638,65 +722,194 @@ function Hero() {
   }, []);
 
   return (
-    <section id="hero" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", padding: "0 3rem" }}>
+    <section
+      id="hero"
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        position: "relative",
+        overflow: "hidden",
+        padding: "clamp(96px, 14vh, 120px) clamp(1.25rem, 4vw, 3rem) 3rem",
+      }}
+    >
       <div style={{ position: "absolute", inset: 0 }}>
-        <div style={{ position: "absolute", top: "18%", left: "8%", width: 500, height: 500, background: "radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 65%)", borderRadius: "50%" }} />
-        <div style={{ position: "absolute", bottom: "15%", right: "8%", width: 350, height: 350, background: "radial-gradient(circle, rgba(0,255,157,0.05) 0%, transparent 65%)", borderRadius: "50%" }} />
-        <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.035 }} xmlns="http://www.w3.org/2000/svg">
-          <defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#00d4ff" strokeWidth="0.8" /></pattern></defs>
+        <div
+          style={{
+            position: "absolute",
+            top: "18%",
+            left: "8%",
+            width: 500,
+            height: 500,
+            background: "radial-gradient(circle, rgba(0,229,195,0.07) 0%, transparent 65%)",
+            borderRadius: "50%",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            bottom: "15%",
+            right: "8%",
+            width: 350,
+            height: 350,
+            background: "radial-gradient(circle, rgba(0,255,157,0.05) 0%, transparent 65%)",
+            borderRadius: "50%",
+          }}
+        />
+        <svg
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.035 }}
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#00e5c3" strokeWidth="0.8" />
+            </pattern>
+          </defs>
           <rect width="100%" height="100%" fill="url(#grid)" />
         </svg>
       </div>
-      <div style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "50px", alignItems: "center", maxWidth: 1200, width: "100%" }} className="hero-grid">
+
+      <div
+        className="hero-grid"
+        style={{
+          position: "relative",
+          zIndex: 1,
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "40px",
+          alignItems: "center",
+          maxWidth: 1200,
+          width: "100%",
+        }}
+      >
         <div style={{ textAlign: "center" }}>
-          
-          <h1 style={{ fontSize: "clamp(2.8rem, 7vw, 5.2rem)", fontWeight: 900, lineHeight: 1.08, marginBottom: 18, fontFamily: "'Sora', sans-serif", animation: "fadeUp 0.8s ease 0.4s both", color: "white" }}>
-            Hi, I'm{" "}
-            <span style={{ background: "linear-gradient(135deg, #00d4ff 0%, #00ff9d 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Adhish Paudel</span>
+          <h1
+            style={{
+              fontSize: "clamp(2.4rem, 7vw, 5.2rem)",
+              fontWeight: 900,
+              lineHeight: 1.08,
+              marginBottom: 18,
+              fontFamily: "'Sora', sans-serif",
+              animation: "fadeUp 0.8s ease 0.4s both",
+              color: "white",
+            }}
+          >
+            Hi, I&apos;m{" "}
+            <span
+              style={{
+                background: "linear-gradient(135deg, #00e5c3 0%, #00ff9d 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Adhish Paudel
+            </span>
           </h1>
-          <div style={{ fontSize: "clamp(1rem, 2.8vw, 1.5rem)", color: "rgba(255,255,255,0.65)", fontFamily: "'Share Tech Mono', monospace", minHeight: 44, marginBottom: 36, animation: "fadeUp 0.8s ease 0.6s both" }}>
-            {typed}<span style={{ color: "#00d4ff", animation: "blink 1s step-end infinite" }}>|</span>
+
+          <div
+            style={{
+              fontSize: "clamp(1rem, 2.8vw, 1.5rem)",
+              color: "rgba(255,255,255,0.65)",
+              fontFamily: "'Share Tech Mono', monospace",
+              minHeight: 44,
+              marginBottom: 36,
+              animation: "fadeUp 0.8s ease 0.6s both",
+            }}
+          >
+            {typed}
+            <span style={{ color: "#00e5c3", animation: "blink 1s step-end infinite" }}>|</span>
           </div>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", animation: "fadeUp 0.8s ease 0.8s both" }}>
-      <a 
-      href="/Documents/Adhish_Paudel_CV.pdf" 
-      target="_blank" 
-      rel="noreferrer"
-      style={{ textDecoration: "none" }}
-    >
-      <button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} style={{
-              background: "transparent", border: "1px solid rgba(0,212,255,0.45)", color: "#00d4ff",
-              fontWeight: 600, fontFamily: "'Sora', sans-serif", padding: "13px 30px", borderRadius: 8,
-              fontSize: 14, letterSpacing: 0.5, cursor: "pointer", transition: "all 0.2s",
-            }} onMouseEnter={e => { e.target.style.background = "rgba(0,212,255,0.08)"; e.target.style.borderColor = "#00d4ff"; }}
-               onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.borderColor = "rgba(0,212,255,0.45)"; }}>
-              RESUME ↗
-            </button>
-    </a>
-            <button onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })} style={{
-              background: "transparent", border: "1px solid rgba(0,212,255,0.45)", color: "#00d4ff",
-              fontWeight: 600, fontFamily: "'Sora', sans-serif", padding: "13px 30px", borderRadius: 8,
-              fontSize: 14, letterSpacing: 0.5, cursor: "pointer", transition: "all 0.2s",
-            }} onMouseEnter={e => { e.target.style.background = "rgba(0,212,255,0.08)"; e.target.style.borderColor = "#00d4ff"; }}
-               onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.borderColor = "rgba(0,212,255,0.45)"; }}>
+
+          <div
+            style={{
+              display: "flex",
+              gap: 16,
+              justifyContent: "center",
+              flexWrap: "wrap",
+              animation: "fadeUp 0.8s ease 0.8s both",
+            }}
+          >
+            <a
+              href="/Documents/Adhish_Paudel_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              style={{ textDecoration: "none" }}
+            >
+              <button
+                type="button"
+                style={{
+                  background: "transparent",
+                  border: "1px solid rgba(0,229,195,0.45)",
+                  color: "#00e5c3",
+                  fontWeight: 600,
+                  fontFamily: "'Sora', sans-serif",
+                  padding: "13px 30px",
+                  borderRadius: 8,
+                  fontSize: 14,
+                  letterSpacing: 0.5,
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(0,229,195,0.08)";
+                  e.currentTarget.style.borderColor = "#00e5c3";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "transparent";
+                  e.currentTarget.style.borderColor = "rgba(0,229,195,0.45)";
+                }}
+              >
+                RESUME ↗
+              </button>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+              style={{
+                background: "transparent",
+                border: "1px solid rgba(0,229,195,0.45)",
+                color: "#00e5c3",
+                fontWeight: 600,
+                fontFamily: "'Sora', sans-serif",
+                padding: "13px 30px",
+                borderRadius: 8,
+                fontSize: 14,
+                letterSpacing: 0.5,
+                cursor: "pointer",
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(0,229,195,0.08)";
+                e.currentTarget.style.borderColor = "#00e5c3";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.borderColor = "rgba(0,229,195,0.45)";
+              }}
+            >
               Get In Touch →
             </button>
           </div>
         </div>
 
-        {/* Hero Display Picture */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }} className="hero-image">
-          <img 
-            src={IMG_PROFILE} 
-            alt="Adhish Paudel" 
-            style={{ 
-              width: "100%", 
-              maxWidth: "380px", 
+        <div
+          style={{ display: "flex", justifyContent: "center", alignItems: "center" }}
+          className="hero-image"
+        >
+          <img
+            src={IMG_PROFILE}
+            alt="Adhish Paudel"
+            style={{
+              width: "100%",
+              maxWidth: "380px",
               height: "auto",
-              borderRadius: "12px", 
-              border: "2px solid #00d4ff",
-              boxShadow: "0 20px 40px rgba(0,212,255,0.2)"
-            }} 
+              borderRadius: "12px",
+              border: "2px solid #00e5c3",
+              boxShadow: "0 20px 40px rgba(0,229,195,0.2)",
+            }}
           />
         </div>
       </div>
